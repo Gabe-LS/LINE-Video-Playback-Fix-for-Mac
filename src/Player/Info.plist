@@ -5,7 +5,7 @@
 	<key>CFBundleExecutable</key>
 	<string>Video Player for LINE</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.line-player.viewer</string>
+	<string>io.github.gabe-ls.line-video-playback-fix.player</string>
 	<key>CFBundleName</key>
 	<string>Video Player for LINE</string>
 	<key>CFBundleDisplayName</key>

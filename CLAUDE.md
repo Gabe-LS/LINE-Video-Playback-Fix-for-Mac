@@ -12,19 +12,19 @@ troubleshooting.
 ```
 src/Shared.swift          MP4 size helpers (used by both programs)
 src/Watcher/main.swift    LINE Video Playback Fix (the "watcher")
-src/Watcher/Info.plist    embedded into the launcher binary (bundle id local.line-player.launcher)
+src/Watcher/Info.plist    embedded into the launcher binary (bundle id io.github.gabe-ls.line-video-playback-fix)
 src/Player/main.swift     Video Player for LINE
-src/Player/Info.plist     app bundle plist (LSUIElement, bundle id local.line-player.viewer)
+src/Player/Info.plist     app bundle plist (LSUIElement, bundle id io.github.gabe-ls.line-video-playback-fix.player)
 src/build.sh              swiftc build, ad-hoc codesign
 install/install.sh        build + install + (re)start the LaunchAgent
 install/uninstall.sh      complete removal (also copied into the install folder)
-install/local.line-player.plist   LaunchAgent (paths rewritten to $HOME by install.sh)
+install/io.github.gabe-ls.line-video-playback-fix.plist   LaunchAgent (paths rewritten to $HOME by install.sh)
 tools/                    diagnostics: winprobe.swift, monitor_helpers.py, procfds.py
 docs/                     background, architecture, operations
 ```
 
 **This folder is the source of truth.** The installed copy lives in
-`~/Library/Application Support/line-player/` and is overwritten by
+`~/Library/Application Support/LINE Video Playback Fix/` and is overwritten by
 `install/install.sh`. Edit here, then reinstall.
 
 ## Commands
@@ -32,8 +32,8 @@ docs/                     background, architecture, operations
 ```sh
 install/install.sh                       # build + install/update + restart launcher
 sh src/build.sh                          # build only, into src/build/
-launchctl print gui/$(id -u)/local.line-player | grep -E 'state|pid ='
-tail -f ~/Library/Logs/line_player.log   # launcher log; stderr: line_player.err.log
+launchctl print gui/$(id -u)/io.github.gabe-ls.line-video-playback-fix | grep -E 'state|pid ='
+tail -f ~/Library/Logs/LINE\ Video\ Playback\ Fix/watcher.log   # launcher log; stderr: errors.log
 ```
 
 **Player-only changes:** rebuild into the install folder; no launcher restart
@@ -72,7 +72,7 @@ Always verify a change before reporting it done:
 - **Uninstall must stay safe and complete.**
   - Match processes by exact executable path, never by text search.
   - Remove files only by exact path or by the tool's unique names
-    (`line-player`, `line_player`, `local.line-player.*`).
+    (`LINE Video Playback Fix`, `io.github.gabe-ls.line-video-playback-fix*`).
   - Abort if `$HOME` is invalid.
   - Anything new the tool creates (settings, caches, files, permissions,
     registrations) must be added to `install/uninstall.sh`.
@@ -84,11 +84,15 @@ Always verify a change before reporting it done:
 - **Names.** The project is "LINE Video Playback Fix for Mac" (repo
   `LINE-Video-Playback-Fix-for-Mac`). The background part is **LINE Video
   Playback Fix**, which is what Login Items and Activity Monitor show. The
-  player is **Video Player for LINE**. Internal names stay `line-player`
-  (folders), `line_player` (logs) and `local.line-player.*` (bundle ids,
-  LaunchAgent label). The old names "LINE Player" and "LINE Player Launcher"
-  are cleaned up by `install.sh` and `uninstall.sh`. The project is
-  unofficial, so don't name things in a way that implies it comes from LINE.
+  player is **Video Player for LINE**. Internal names follow the project too:
+  - folders `LINE Video Playback Fix` in `~/Library/Application Support`,
+    `Caches` and `Logs`
+  - LaunchAgent label and launcher bundle id
+    `io.github.gabe-ls.line-video-playback-fix`; the player's is `….player`
+
+  There are no other installs to migrate, so the scripts don't handle older
+  names. The project is unofficial, so don't name things in a way that
+  implies it comes from LINE.
 
 - **Window:** fits the video in 80% of the screen, centred, standard rounded
   corners, no title bar, no Dock icon, no menu.

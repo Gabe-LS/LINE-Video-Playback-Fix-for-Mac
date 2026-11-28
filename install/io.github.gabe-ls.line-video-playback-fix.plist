@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: install.sh replaces __HOME__ with the user's home folder. -->
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>local.line-player</string>
+	<string>io.github.gabe-ls.line-video-playback-fix</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>__HOME__/Library/Application Support/line-player/LINE Video Playback Fix</string>
+		<string>__HOME__/Library/Application Support/LINE Video Playback Fix/LINE Video Playback Fix</string>
 	</array>
 	<!-- Start when LINE launches: LINE creates a socket in its temp folder at startup. -->
 	<key>WatchPaths</key>
@@ -26,7 +27,8 @@
 	<string>Interactive</string>
 	<key>LimitLoadToSessionType</key>
 	<string>Aqua</string>
+	<!-- launchd doesn't create this folder; install.sh does. -->
 	<key>StandardErrorPath</key>
-	<string>__HOME__/Library/Logs/line_player.err.log</string>
+	<string>__HOME__/Library/Logs/LINE Video Playback Fix/errors.log</string>
 </dict>
 </plist>

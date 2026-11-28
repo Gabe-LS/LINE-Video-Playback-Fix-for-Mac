@@ -28,10 +28,12 @@ let LINE_EXE = "/Applications/LINE.app/Contents/MacOS/LINE"
 let XPC = "/Applications/LINE.app/Contents/XPCServices/"
 let HELPER_EXE = XPC + "LINE.MediaService.xpc/Contents/MacOS/LINE.MediaService"
 let SEEK_EXE = XPC + "LINE.SeekPreviewService.xpc/Contents/MacOS/LINE.SeekPreviewService"
-let APPDIR = home + "/Library/Application Support/line-player"
+let NAME = "LINE Video Playback Fix"
+let APPDIR = home + "/Library/Application Support/" + NAME
 let VIEWER = APPDIR + "/Video Player for LINE.app/Contents/MacOS/Video Player for LINE"
-let RUNDIR = home + "/Library/Caches/line-player"     // hard links; same disk as LINE's cache
-let LOG = home + "/Library/Logs/line_player.log"
+let RUNDIR = home + "/Library/Caches/" + NAME          // hard links; same disk as LINE's cache
+let LOGDIR = home + "/Library/Logs/" + NAME
+let LOG = LOGDIR + "/watcher.log"
 
 let ARM_WINDOW = 8.0          // after a selection, how long to look for the video
 let FD_POLL: useconds_t = 5_000   // how often to check SeekPreviewService's open files
@@ -57,7 +59,10 @@ func log(_ m: String) {
     }
     let data = (stamp.string(from: Date()) + " " + m + "\n").data(using: .utf8)!
     if let h = FileHandle(forWritingAtPath: LOG) { h.seekToEndOfFile(); h.write(data); try? h.close() }
-    else { fm.createFile(atPath: LOG, contents: data) }
+    else {
+        try? fm.createDirectory(atPath: LOGDIR, withIntermediateDirectories: true)
+        fm.createFile(atPath: LOG, contents: data)
+    }
 }
 
 // ---------------------------------------------------------------- libproc

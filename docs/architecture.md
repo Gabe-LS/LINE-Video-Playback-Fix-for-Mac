@@ -4,7 +4,7 @@ Two programs, both Swift, built by `src/build.sh`:
 
 | Program | Source | Role |
 |---|---|---|
-| **LINE Video Playback Fix** | `src/Watcher/main.swift` + `src/Shared.swift` (+ `src/Watcher/Info.plist` embedded as `__TEXT,__info_plist`, bundle id `local.line-player.launcher`) | Runs while LINE runs. Detects video selections in LINE, keeps LINE's own player silent, starts Video Player for LINE. |
+| **LINE Video Playback Fix** | `src/Watcher/main.swift` + `src/Shared.swift` (+ `src/Watcher/Info.plist` embedded as `__TEXT,__info_plist`, bundle id `io.github.gabe-ls.line-video-playback-fix`) | Runs while LINE runs. Detects video selections in LINE, keeps LINE's own player silent, starts Video Player for LINE. |
 | **Video Player for LINE.app** | `src/Player/main.swift` + `src/Shared.swift` + `src/Player/Info.plist` | Plays one video, then exits. A fresh instance is launched per video. |
 
 `Shared.swift` holds `fileSize`, `mp4ExpectedSize` (end of the `mdat` box,
@@ -30,7 +30,7 @@ uses its own player.
 
 ### Lifecycle
 
-- **Start.** launchd starts it (LaunchAgent `local.line-player`) when
+- **Start.** launchd starts it (LaunchAgent `io.github.gabe-ls.line-video-playback-fix`) when
   LINE's temp folder changes, which happens when LINE launches, and at
   login. `KeepAlive` is `{SuccessfulExit: false}`, so launchd restarts it
   only after a crash.
@@ -93,7 +93,7 @@ selection (launchd delays respawns):
 ### Starting the player (`Viewer.play`)
 
 - **Hard link.** Hard-link the cache file to
-  `~/Library/Caches/line-player/v<N>.mp4`, which is on the same volume. The
+  `~/Library/Caches/LINE Video Playback Fix/v<N>.mp4`, which is on the same volume. The
   link grows with the download, and the player never has to read inside
   LINE's container. If linking fails, the cache path is used directly.
 - **Launch.** `Video Player for LINE.app/Contents/MacOS/Video Player for LINE <link>
@@ -169,7 +169,7 @@ it's freshly launched (verified: it became the active app over iTerm2).
   `MTAudioProcessingTap` on the audio track (`AVMutableAudioMix`). It
   multiplies float32 samples by `gain` and clips to ±1.
 - **Storage.** It's read on the audio thread from a shared `Volume` object.
-- **Persistence.** Saved as `volumePercent` in the `local.line-player.viewer`
+- **Persistence.** Saved as `volumePercent` in the `io.github.gabe-ls.line-video-playback-fix.player`
   defaults domain.
 
 ### On-screen display (`OSD`)
@@ -213,9 +213,9 @@ At the end of a video it pauses on the last frame (`actionAtItemEnd = .pause`).
 
 | Path | Contents |
 |---|---|
-| `~/Library/Application Support/line-player/` | `LINE Video Playback Fix`, `Video Player for LINE.app`, `src/`, `uninstall.sh` |
-| `~/Library/LaunchAgents/local.line-player.plist` | LaunchAgent |
-| `~/Library/Caches/line-player/` | hard link to the video being played |
-| `~/Library/Logs/line_player.log` (+ `.old`) | launcher log (rotated at 1 MB) |
-| `~/Library/Logs/line_player.err.log` | stderr of the launcher and players |
-| defaults `local.line-player.viewer` | `volumePercent` |
+| `~/Library/Application Support/LINE Video Playback Fix/` | `LINE Video Playback Fix`, `Video Player for LINE.app`, `src/`, `uninstall.sh` |
+| `~/Library/LaunchAgents/io.github.gabe-ls.line-video-playback-fix.plist` | LaunchAgent |
+| `~/Library/Caches/LINE Video Playback Fix/` | hard link to the video being played |
+| `~/Library/Logs/LINE Video Playback Fix/watcher.log` (+ `.old`) | launcher log (rotated at 1 MB) |
+| `~/Library/Logs/LINE Video Playback Fix/errors.log` | stderr of the launcher and players |
+| defaults `io.github.gabe-ls.line-video-playback-fix.player` | `volumePercent` |

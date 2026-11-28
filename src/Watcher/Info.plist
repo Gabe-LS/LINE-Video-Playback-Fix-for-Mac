@@ -2,11 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Embedded into the "LINE Video Playback Fix" binary (__TEXT,__info_plist) so it
      has a stable identity: macOS permissions given to it can then be reset by
-     bundle id (tccutil reset All local.line-player.launcher) on uninstall. -->
+     bundle id (tccutil reset All io.github.gabe-ls.line-video-playback-fix) on uninstall. -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>local.line-player.launcher</string>
+	<string>io.github.gabe-ls.line-video-playback-fix</string>
 	<key>CFBundleName</key>
 	<string>LINE Video Playback Fix</string>
 	<key>CFBundleShortVersionString</key>

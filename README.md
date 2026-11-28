@@ -62,7 +62,7 @@ install/install.sh
 ```
 
 The installer builds the two programs and installs them in
-`~/Library/Application Support/line-player/`. It also registers a
+`~/Library/Application Support/LINE Video Playback Fix/`. It also registers a
 LaunchAgent that starts the background part whenever LINE starts. It takes
 effect right away: there's no need to restart LINE or log out.
 
@@ -137,7 +137,7 @@ install/uninstall.sh
 ```
 
 The same script is also installed next to the app, in
-`~/Library/Application Support/line-player/uninstall.sh`. It removes
+`~/Library/Application Support/LINE Video Playback Fix/uninstall.sh`. It removes
 everything the tool created and leaves no traces:
 - the programs and the LaunchAgent;
 - settings and macOS permissions;

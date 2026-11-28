@@ -4,10 +4,10 @@
 
 ```sh
 install/install.sh                                         # build + install, or update in place
-~/Library/Application\ Support/line-player/uninstall.sh    # remove everything
+~/Library/Application\ Support/LINE\ Video\ Playback\ Fix/uninstall.sh    # remove everything
 ```
 
-`install.sh` copies `src/` to `~/Library/Application Support/line-player/src/`
+`install.sh` copies `src/` to `~/Library/Application Support/LINE Video Playback Fix/src/`
 and builds there. It then writes the LaunchAgent with paths adjusted to
 `$HOME` and (re)registers it.
 
@@ -18,7 +18,7 @@ and builds there. It then writes the LaunchAgent with paths adjusted to
 - **Player-only change.** To update only the player, just rebuild. The
   launcher starts a fresh player per video, so no restart is needed:
   ```sh
-  sh ~/Library/Application\ Support/line-player/src/build.sh ~/Library/Application\ Support/line-player
+  sh ~/Library/Application\ Support/LINE\ Video\ Playback\ Fix/src/build.sh ~/Library/Application\ Support/LINE\ Video\ Playback\ Fix
   ```
 - **Launcher change.** Run `install/install.sh`, or `launchctl bootout` the
   agent, rebuild, then `launchctl bootstrap` it again.
@@ -28,13 +28,13 @@ and builds there. It then writes the LaunchAgent with paths adjusted to
 | Kind | Items |
 |---|---|
 | Processes | the launcher and any player (exact executable path); LINE's player helper **only if frozen** (killed, never resumed) |
-| launchd | the `local.line-player` agent (`bootout`) and `~/Library/LaunchAgents/local.line-player.plist` |
-| Programs | `~/Library/Application Support/line-player/` |
-| macOS registrations | the LaunchServices entry for `Video Player for LINE.app` (`lsregister -u`); permissions for `local.line-player.launcher` and `local.line-player.viewer` (`tccutil reset All <id>`) |
-| Settings | defaults domains `local.line-player.launcher` / `.viewer` (saved volume) |
-| Caches and state | `~/Library/Caches/line-player/`, `~/Library/Caches/<id>`, `~/Library/HTTPStorages/<id>`, `~/Library/Saved Application State/<id>.savedState` |
-| Logs | `~/Library/Logs/line_player.log`, `.log.old`, `.err.log`; crash reports `LINE Video Playback Fix-*` and `Video Player for LINE-*` |
-| Build leftovers | `line-player-modulecache` in the user temp folder (the build also removes it itself) |
+| launchd | the `io.github.gabe-ls.line-video-playback-fix` agent (`bootout`) and `~/Library/LaunchAgents/io.github.gabe-ls.line-video-playback-fix.plist` |
+| Programs | `~/Library/Application Support/LINE Video Playback Fix/` |
+| macOS registrations | the LaunchServices entry for `Video Player for LINE.app` (`lsregister -u`); permissions for `io.github.gabe-ls.line-video-playback-fix` and `io.github.gabe-ls.line-video-playback-fix.player` (`tccutil reset All <id>`) |
+| Settings | defaults domains `io.github.gabe-ls.line-video-playback-fix` / `io.github.gabe-ls.line-video-playback-fix.player` (saved volume) |
+| Caches and state | `~/Library/Caches/LINE Video Playback Fix/`, `~/Library/Caches/<id>`, `~/Library/HTTPStorages/<id>`, `~/Library/Saved Application State/<id>.savedState` |
+| Logs | `~/Library/Logs/LINE Video Playback Fix/` (`watcher.log`, `.old`, `errors.log`); crash reports `LINE Video Playback Fix-*` and `Video Player for LINE-*` |
+| Build leftovers | `line-video-playback-fix-modulecache` in the user temp folder (the build also removes it itself) |
 
 **Safety:**
 - **Processes** are matched by exact executable path, never by a text
@@ -65,7 +65,7 @@ permissions.
 ## Permissions
 
 The binaries are ad-hoc signed, so their code signature changes with every
-build. The launcher has a fixed bundle id (`local.line-player.launcher`,
+build. The launcher has a fixed bundle id (`io.github.gabe-ls.line-video-playback-fix`,
 embedded Info.plist) so its permissions can be reset by id.
 After a rebuild, macOS may ask once whether **LINE Video Playback Fix** may
 access data from other apps. It needs that to read LINE's cache folder and
@@ -75,9 +75,9 @@ plays them itself.
 ## Status checks
 
 ```sh
-launchctl print gui/$(id -u)/local.line-player | grep -E 'state|pid ='
-tail -f ~/Library/Logs/line_player.log
-tail ~/Library/Logs/line_player.err.log
+launchctl print gui/$(id -u)/io.github.gabe-ls.line-video-playback-fix | grep -E 'state|pid ='
+tail -f ~/Library/Logs/LINE\ Video\ Playback\ Fix/watcher.log
+tail ~/Library/Logs/LINE\ Video\ Playback\ Fix/errors.log
 ps -axo pid,stat,comm | grep LINE.MediaService     # "T" in STAT = frozen
 ```
 
@@ -110,7 +110,7 @@ its window becomes visible (fully opaque, on screen) and its size. Typical
 uses:
 
 ```sh
-P=~/Library/Application\ Support/line-player/Video\ Player\ for\ LINE.app/Contents/MacOS/Video\ Player\ for\ LINE
+P=~/Library/Application\ Support/LINE\ Video\ Playback\ Fix/Video\ Player\ for\ LINE.app/Contents/MacOS/Video\ Player\ for\ LINE
 tools/winprobe "$P" 2 some.mp4 --debug               # cached file: expect ~220-290 ms
 tools/winprobe "$P" 25 growing.mp4 --growing --debug # while another process appends to growing.mp4
 tools/winprobe "$P" 2 b.mp4 --replace <pid-of-a>     # hand-over between two players
@@ -144,7 +144,7 @@ rm ~/Library/Group\ Containers/VUTU7AKEUR.jp.naver.line.mac/Real/Library/Data/Ca
 
 `tools/monitor_helpers.py` logs when LINE's helpers open or close cache files,
 and LINE's connection log lines. It's read-only, but **stop the launcher
-first** (`launchctl bootout gui/$(id -u)/local.line-player`), otherwise it
+first** (`launchctl bootout gui/$(id -u)/io.github.gabe-ls.line-video-playback-fix`), otherwise it
 interferes. Run it in a normal, unsandboxed shell (`log stream` refuses to run in a
 sandbox):
 
