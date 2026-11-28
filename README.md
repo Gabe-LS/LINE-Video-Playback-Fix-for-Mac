@@ -1,5 +1,7 @@
 # LINE Video Playback Fix for Mac
 
+[![Build](https://github.com/Gabe-LS/LINE-Video-Playback-Fix-for-Mac/actions/workflows/build.yml/badge.svg)](https://github.com/Gabe-LS/LINE-Video-Playback-Fix-for-Mac/actions/workflows/build.yml)
+
 A better video player for LINE on Mac: smooth, instant video playback for
 the LINE desktop app on macOS.
 

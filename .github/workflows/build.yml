@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swiftc --version
+
+      - name: Check scripts and property lists
+        run: |
+          for f in install/*.sh src/build.sh; do sh -n "$f" && echo "ok  $f"; done
+          plutil -lint install/*.plist src/Player/Info.plist src/Watcher/Info.plist
+
+      - name: Build launcher and player
+        run: sh src/build.sh
+
+      - name: Check build output
+        run: |
+          set -eu
+          OUT=src/build
+          test -x "$OUT/LINE Video Playback Fix"
+          test -x "$OUT/Video Player for LINE.app/Contents/MacOS/Video Player for LINE"
+          codesign --verify "$OUT/LINE Video Playback Fix"
+          codesign --verify "$OUT/Video Player for LINE.app"
+          codesign -dv "$OUT/LINE Video Playback Fix" 2>&1 | grep -q 'Identifier=io.github.gabe-ls.line-video-playback-fix$'
+          echo "build output ok"
+
+      - name: Build diagnostic tool
+        run: swiftc -O -swift-version 5 tools/winprobe.swift -o "$RUNNER_TEMP/winprobe"
