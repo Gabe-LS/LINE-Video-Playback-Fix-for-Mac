@@ -46,26 +46,50 @@ display.
 
 ## Requirements
 
-- macOS 14 or later (tested on macOS 26.7 on Apple silicon)
-- LINE for Mac from the Mac App Store (tested with 26.6.0)
-- Xcode or the Command Line Tools (`xcode-select --install`) to build
+- **LINE for Mac** from the Mac App Store, installed in `/Applications`
+  (tested with LINE 26.6.0).
+- **macOS 26** on Apple silicon (tested on 26.7). Older versions back to
+  macOS 14 may work but are untested.
+- **Xcode** to build it (tested with Xcode and Swift 6.4). The Command Line
+  Tools alone (`xcode-select --install`) may be enough, but that's untested.
 
 ## Install
 
 ```sh
-git clone <this repository>
-cd <repository folder>
+git clone https://github.com/Gabe-LS/LINE-Video-Playback-Fix-for-Mac.git
+cd LINE-Video-Playback-Fix-for-Mac
 install/install.sh
 ```
 
-This builds the two programs and installs them in
+The installer builds the two programs and installs them in
 `~/Library/Application Support/line-player/`. It also registers a
-LaunchAgent that starts the launcher whenever LINE starts. Run the same
-command again to update.
+LaunchAgent that starts the background part whenever LINE starts. It takes
+effect right away: there's no need to restart LINE or log out.
 
-The first time you open a video, macOS may ask whether **Video Player for LINE
-Launcher** may access data from other apps. Click **Allow**: it needs to read
-the video files LINE has downloaded.
+What to expect:
+
+- **A macOS notification, "Background Items Added".** This is expected: the
+  background part, **LINE Video Playback Fix**, now appears in System
+  Settings → General → Login Items & Extensions → Allow in the Background.
+  It must stay enabled there.
+- **A permission prompt.** The first time you open a video, macOS may ask
+  whether **LINE Video Playback Fix** may access data from other apps. Click
+  **Allow**: it needs to read the video files LINE has downloaded.
+
+To check it's working, open a video in LINE: it should open in **Video Player
+for LINE**. If not, see [troubleshooting](docs/operations.md#troubleshooting).
+
+### Update
+
+```sh
+cd LINE-Video-Playback-Fix-for-Mac
+git pull
+install/install.sh
+```
+
+You can delete the cloned folder after installing; an uninstaller is
+installed alongside the app. Keep the folder if you want to update with
+`git pull` later.
 
 ## Usage
 
