@@ -52,8 +52,9 @@ display.
   (tested with LINE 26.6.0).
 - **macOS 26** on Apple silicon (tested on 26.7). Older versions back to
   macOS 14 may work but are untested.
-- **Xcode** to build it (tested with Xcode and Swift 6.4). The Command Line
-  Tools alone (`xcode-select --install`) may be enough, but that's untested.
+- **Xcode** to build it. Verified with Xcode 26.6 (Swift 6.3), on every push,
+  and with Swift 6.4. The Command Line Tools alone (`xcode-select --install`)
+  may be enough, but that's untested.
 
 ## Install
 
