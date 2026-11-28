@@ -100,7 +100,7 @@ Always verify a change before reporting it done:
   appears only for:
   - seek: elapsed / total, plus progress bar
   - volume: `Volume N%`, plus bar
-  - play/pause: the time only, **no ▶/❚❚ icons**
+  - play/pause: the time
   - mouse movement over the video: the time
 - **Keys:**
   - click / Space: play/pause
