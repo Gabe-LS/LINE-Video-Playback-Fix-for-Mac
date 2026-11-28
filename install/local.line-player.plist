@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.line-player</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/Library/Application Support/line-player/LINE Video Playback Fix</string>
+	</array>
+	<!-- Start when LINE launches: LINE creates a socket in its temp folder at startup. -->
+	<key>WatchPaths</key>
+	<array>
+		<string>__HOME__/Library/Containers/jp.naver.line.mac/Data/tmp</string>
+	</array>
+	<!-- Also check once at login, in case LINE opens at login. -->
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- Restart only after a crash; a normal exit (LINE quit) just waits for the next launch. -->
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>LimitLoadToSessionType</key>
+	<string>Aqua</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/Library/Logs/line_player.err.log</string>
+</dict>
+</plist>

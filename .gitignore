@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# build output
+src/build/
+tools/winprobe
+
+# local Claude Code state
+.claude/
